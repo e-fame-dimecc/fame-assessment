@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAME · AM Maturity Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0B2545;
+    --teal:    #0B7A6E;
+    --teal-lt: #E1F5EE;
+    --blue:    #185FA5;
+    --blue-lt: #E6F1FB;
+    --amber:   #854F0B;
+    --amber-lt:#FAEEDA;
+    --green:   #3B6D11;
+    --green-lt:#EAF3DE;
+    --border:  #D6D3C8;
+    --bg:      #F7F5F0;
+    --surface: #FFFFFF;
+    --text:    #1A1917;
+    --muted:   #6B6760;
+    --radius:  10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle at 80% 120%, rgba(11,122,110,0.4) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 400; line-height: 1.2;
+    color: #fff; margin-bottom: 0.5rem;
+  }
+  .header-sub { color: rgba(255,255,255,0.65); font-size: 13px; max-width: 560px; }
+  .header-meta {
+    display: flex; gap: 12px; margin-top: 1.25rem; flex-wrap: wrap;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.1);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; color: rgba(255,255,255,0.75);
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 2.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px solid var(--navy);
+    margin-bottom: 1.25rem;
+  }
+  .section-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .section-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .section-hint { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* ── FIELDS ── */
+  .field-group { margin-bottom: 1.1rem; }
+  .field-label { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-bottom: 6px; display: block; }
+  .field-label strong { color: var(--text); font-weight: 600; }
+
+  input[type="text"] {
+    width: 100%; padding: 9px 13px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 14px; font-family: inherit;
+    background: var(--surface); color: var(--text);
+    outline: none; transition: border-color 0.15s;
+  }
+  input[type="text"]:focus { border-color: var(--blue); }
+
+  textarea {
+    width: 100%; padding: 9px 13px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 13.5px; font-family: inherit;
+    background: var(--surface); color: var(--text);
+    resize: vertical; min-height: 72px; outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: var(--blue); }
+
+  /* ── PILLS ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-size: 13px; cursor: pointer;
+    user-select: none; transition: all 0.12s;
+    line-height: 1.4;
+  }
+  .pill:hover { border-color: var(--blue); color: var(--blue); }
+  .pill.selected { background: var(--blue-lt); border-color: var(--blue); color: var(--blue); font-weight: 500; }
+
+  /* stage pills stacked */
+  .pills.vertical { flex-direction: column; }
+  .pills.vertical .pill {
+    border-radius: var(--radius); padding: 10px 16px; font-size: 13.5px;
+  }
+
+  /* ── 2-COL GRID ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── CHALLENGE MAP ── */
+  .stage-tabs { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .stage-tab {
+    padding: 6px 16px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.12s;
+  }
+  .stage-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .legend { display: flex; gap: 16px; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .cat-header {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 8px; margin-top: 1.1rem;
+    text-transform: uppercase;
+  }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 7px; margin-bottom: 4px;
+  }
+  .ch-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 12px; cursor: pointer;
+    background: var(--surface);
+    display: flex; gap: 9px; align-items: flex-start;
+    transition: all 0.12s; user-select: none;
+  }
+  .ch-card:hover { border-color: #aaa; }
+  .ch-card.solved { background: var(--green-lt); border-color: var(--green); }
+  .ch-card.queued { background: var(--amber-lt); border-color: var(--amber); }
+  .ch-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; color: var(--muted); }
+  .ch-card.solved .ch-icon { color: var(--green); }
+  .ch-card.queued .ch-icon { color: var(--amber); }
+  .ch-text { font-size: 12.5px; line-height: 1.5; color: var(--text); }
+  .ch-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PROGRESS ── */
+  .score-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.25rem; }
+  .score-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.875rem 1rem; text-align: center;
+  }
+  .score-num { font-size: 24px; font-weight: 600; line-height: 1; }
+  .score-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .bar-row { margin-bottom: 10px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .bar-track { background: #E8E5DF; border-radius: 4px; height: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+
+  /* ── SUBMIT ── */
+  .submit-area { margin-top: 2rem; text-align: center; }
+  .btn-submit {
+    padding: 12px 36px; border-radius: var(--radius);
+    background: var(--teal); color: #fff;
+    font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    letter-spacing: 0.01em; transition: background 0.15s;
+  }
+  .btn-submit:hover { background: var(--navy); }
+
+  /* ── RESULT ── */
+  #result-section { display: none; margin-top: 3rem; }
+  .result-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .result-header {
+    background: var(--navy); color: #fff;
+    padding: 1.5rem 1.75rem;
+  }
+  .result-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; font-weight: 400; margin-bottom: 0.25rem;
+  }
+  .result-header p { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+  .stage-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+  }
+
+  .result-body { padding: 1.5rem 1.75rem; }
+  .result-section-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 1.25rem 0 0.6rem; padding-bottom: 5px;
+    border-bottom: 1px solid #E8E5DF;
+  }
+  .result-section-title:first-child { margin-top: 0; }
+
+  .result-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .result-list li {
+    font-size: 13px; padding: 6px 10px; border-radius: 6px;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .result-list li.solved { background: var(--green-lt); color: var(--green); }
+  .result-list li.queued { background: var(--amber-lt); color: var(--amber); }
+  .result-list .li-icon { flex-shrink: 0; margin-top: 1px; }
+  .result-list .li-txt { color: var(--text); }
+
+  .what-next {
+    background: var(--teal-lt); border: 1px solid #9FE1CB;
+    border-radius: var(--radius); padding: 1rem 1.25rem; margin-top: 1rem;
+  }
+  .what-next h3 { font-size: 13px; font-weight: 600; color: var(--teal); margin-bottom: 0.5rem; }
+  .what-next p { font-size: 13px; color: #085041; line-height: 1.6; }
+  .what-next ul { margin: 0.4rem 0 0 1rem; font-size: 13px; color: #085041; }
+
+  .result-quote {
+    border-left: 3px solid var(--teal); padding-left: 1rem;
+    margin-top: 0.5rem; font-size: 13px; color: var(--muted); font-style: italic;
+  }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 1.75rem; flex-wrap: wrap; }
+  .btn-secondary {
+    padding: 9px 20px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--surface);
+    font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text);
+    transition: all 0.12s;
+  }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+  .print-only { display: none; }
+  @media print {
+    .header, .page { max-width: 100%; }
+    .no-print { display: none !important; }
+    .print-only { display: block; }
+    #result-section { display: block !important; }
+    body { background: #fff; }
+  }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* icon fallbacks using Unicode */
+  .ico-check::before { content: "✓"; }
+  .ico-next::before  { content: "→"; }
+  .ico-dot::before   { content: "○"; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="max-width:780px; margin:0 auto; padding: 0 1.25rem;">
+    <div class="header-eyebrow">Finnish Additive Manufacturing Ecosystem</div>
+    <h1>AM Maturity Assessment</h1>
+    <p class="header-sub">Map your organisation's position in the 3D printing adoption journey. Your responses generate a personalised stage placement and a prioritised next-steps plan.</p>
+    <div class="header-meta">
+      <span class="header-badge">~10 min</span>
+      <span class="header-badge">3 stages · 21 challenges</span>
+      <span class="header-badge">Results generated locally</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ── SECTION 1 ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Company context</div>
+      <div class="section-hint">Background</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label"><strong>Company name</strong> (optional — used in the summary only)</label>
+      <input type="text" id="company-name" placeholder="Organisation or anonymous">
+    </div>
+
+    <div class="two-col">
+      <div class="field-group">
+        <label class="field-label"><strong>Industry sector</strong></label>
+        <div class="pills" data-group="sector" data-multi="false">
+          <div class="pill" data-val="Aerospace & defence">Aerospace & defence</div>
+          <div class="pill" data-val="Automotive">Automotive</div>
+          <div class="pill" data-val="Medical & healthtech">Medical & healthtech</div>
+          <div class="pill" data-val="Energy">Energy</div>
+          <div class="pill" data-val="Industrial machinery">Industrial machinery</div>
+          <div class="pill" data-val="Other">Other</div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label"><strong>Company size</strong></label>
+        <div class="pills" data-group="size" data-multi="false">
+          <div class="pill" data-val="<50 employees">&lt;50</div>
+          <div class="pill" data-val="50–250">50–250</div>
+          <div class="pill" data-val="250–1000">250–1000</div>
+          <div class="pill" data-val=">1000">&gt;1000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label"><strong>AM relationship</strong> — how does your company currently engage with additive manufacturing?</label>
+      <div class="pills" data-group="am-rel" data-multi="false">
+        <div class="pill" data-val="Buy parts from AM service providers">Buy parts externally</div>
+        <div class="pill" data-val="In-house AM equipment">In-house equipment</div>
+        <div class="pill" data-val="Both in-house and outsourced">Both in-house and outsourced</div>
+        <div class="pill" data-val="No AM involvement yet">No AM involvement yet</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label"><strong>Role of respondent</strong></label>
+      <div class="pills" data-group="role" data-multi="false">
+        <div class="pill" data-val="R&D / Engineering">R&D / Engineering</div>
+        <div class="pill" data-val="Operations / Manufacturing">Operations / Manufacturing</div>
+        <div class="pill" data-val="Management / Strategy">Management / Strategy</div>
+        <div class="pill" data-val="Procurement / Sourcing">Procurement / Sourcing</div>
+        <div class="pill" data-val="Other">Other</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Where are you today?</div>
+      <div class="section-hint">Pick closest fit</div>
+    </div>
+
+    <div class="pills vertical" data-group="self-stage" data-multi="false">
+      <div class="pill" data-val="1">
+        <strong>Beginner</strong> — exploring AM, no or very limited pilots, unclear where to start
+      </div>
+      <div class="pill" data-val="1.5">
+        <strong>Beginner → Intermediate</strong> — ran a first pilot, still building the internal business case
+      </div>
+      <div class="pill" data-val="2">
+        <strong>Intermediate</strong> — PoCs done, evaluating wider adoption, building credibility internally
+      </div>
+      <div class="pill" data-val="2.5">
+        <strong>Intermediate → Advanced</strong> — repeatable process in selected areas, working toward scale
+      </div>
+      <div class="pill" data-val="3">
+        <strong>Advanced</strong> — AM in production roadmap, scaling adoption, expanding business impact
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ── SECTION 3 ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Challenge map</div>
+      <div class="section-hint">Tap each challenge to mark its status</div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div> Already solved</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber);"></div> Priority next challenge</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#D6D3C8;"></div> Not relevant / skip</div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:1rem;">Tap once = solved &nbsp;·&nbsp; Tap twice = next priority &nbsp;·&nbsp; Tap again = clear</p>
+
+    <div class="stage-tabs" id="stage-tabs">
+      <div class="stage-tab active" data-stage="1">Stage 1 · Beginner</div>
+      <div class="stage-tab" data-stage="2">Stage 2 · Intermediate</div>
+      <div class="stage-tab" data-stage="3">Stage 3 · Advanced</div>
+    </div>
+
+    <div id="challenge-panel"></div>
+  </div>
+
+  <hr>
+
+  <!-- ── SECTION 4 ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Progress snapshot</div>
+      <div class="section-hint">Updates as you go</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="score-num" id="sc-solved" style="color:var(--green);">0</div>
+        <div class="score-lbl">challenges solved</div>
+      </div>
+      <div class="score-card">
+        <div class="score-num" id="sc-queued" style="color:var(--amber);">0</div>
+        <div class="score-lbl">queued as next</div>
+      </div>
+      <div class="score-card">
+        <div class="score-num" id="sc-total" style="color:var(--navy);">21</div>
+        <div class="score-lbl">total challenges</div>
+      </div>
+    </div>
+
+    <div id="cat-bars"></div>
+  </div>
+
+  <hr>
+
+  <!-- ── SECTION 5 ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Open reflection</div>
+      <div class="section-hint">Optional</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label"><strong>What has worked well</strong> in your AM journey so far?</label>
+      <textarea id="q-worked" placeholder="e.g. strong R&D champion, trusted supplier partnership, management buy-in…"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label"><strong>What is blocking you most</strong> right now?</label>
+      <textarea id="q-blocking" placeholder="e.g. budget approval process, lack of standards knowledge, internal trust…"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label"><strong>What would peer learning look like</strong> for your organisation? What would be most valuable to learn from others in FAME?</label>
+      <textarea id="q-peer" placeholder="e.g. case studies on cost models, site visits to serial production, joint supplier evaluation…"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label"><strong>Willingness to share learnings</strong> in the FAME ecosystem</label>
+      <div class="pills" data-group="share" data-multi="false">
+        <div class="pill" data-val="Yes, openly">Yes, happy to share openly</div>
+        <div class="pill" data-val="Yes, anonymised">Yes, but anonymised</div>
+        <div class="pill" data-val="Not at this stage">Not at this stage</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-area no-print">
+    <button class="btn-submit" id="generate-btn">Generate my maturity summary →</button>
+    <p style="font-size:12px; color:var(--muted); margin-top:0.75rem;">All results are calculated locally in your browser. Nothing is sent to any server.</p>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div id="result-section">
+    <div class="result-card">
+      <div class="result-header">
+        <h2 id="res-company-name">AM Maturity Summary</h2>
+        <p id="res-meta"></p>
+        <div id="res-stage-badge" class="stage-badge"></div>
+      </div>
+      <div class="result-body">
+
+        <div class="result-section-title">Stage placement</div>
+        <p id="res-stage-desc" style="font-size:13.5px; line-height:1.7;"></p>
+
+        <div class="what-next" id="res-what-next">
+          <h3>What helps next for your stage</h3>
+          <p id="res-what-next-text"></p>
+        </div>
+
+        <div class="result-section-title" id="solved-header" style="display:none;">Challenges already solved</div>
+        <ul class="result-list" id="res-solved"></ul>
+
+        <div class="result-section-title" id="queued-header" style="display:none;">Priority next challenges</div>
+        <ul class="result-list" id="res-queued"></ul>
+
+        <div class="result-section-title">Company context</div>
+        <p id="res-context" style="font-size:13px; color:var(--muted); line-height:1.8;"></p>
+
+        <div id="res-reflections-wrap">
+          <div class="result-section-title">Reflections</div>
+          <div id="res-reflections"></div>
+        </div>
+
+        <div class="result-section-title">Sharing in FAME</div>
+        <p id="res-share" style="font-size:13px;"></p>
+
+        <div class="btn-row no-print">
+          <button class="btn-secondary" onclick="window.print()">🖨 Print / Save as PDF</button>
+          <button class="btn-secondary" id="copy-btn">📋 Copy as text</button>
+          <button class="btn-secondary" onclick="document.getElementById('result-section').scrollIntoView({behavior:'smooth'}); window.scrollTo(0,0);">↩ Edit answers</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+const challenges = {
+  1: [
+    { cat: "Resources", color: "#185FA5", items: [
+      "Limited management support for AM",
+      "Lack of human and financial resources",
+      "No AM owner, champion, or team yet"
+    ]},
+    { cat: "Skills & Learning", color: "#0F6E56", items: [
+      "Limited understanding of AM basics",
+      "Unclear where to start",
+      "Need examples, benchmarks, and useful trade fairs"
+    ]},
+    { cat: "Technical", color: "#3B6D11", items: [
+      "AM field feels scattered — which technology, material, supplier?",
+      "Difficult to identify the first use case to test",
+      "Unclear where in production printing could help most"
+    ]},
+    { cat: "Company-specific / Process", color: "#854F0B", items: [
+      "Unclear ownership across functions and departments",
+      "Missing internal process for using AM",
+      "High starting costs must be accepted early"
+    ]}
+  ],
+  2: [
+    { cat: "Resources", color: "#185FA5", items: [
+      "Lack of resources to continue after first PoCs",
+      "Need stronger networking and external learning"
+    ]},
+    { cat: "Skills & Learning", color: "#0F6E56", items: [
+      "Convincing RDI engineers to trust AM",
+      "Limited understanding of AM vs. traditional engineering",
+      "\"Nobody talks about it, nobody is doing it\" mindset"
+    ]},
+    { cat: "Technical", color: "#3B6D11", items: [
+      "Lack of printers with needed specifications",
+      "Classification and approval know-how missing",
+      "Purchasing needs better understanding of modifications with service providers"
+    ]},
+    { cat: "Company-specific / Process", color: "#854F0B", items: [
+      "What to do after the first PoCs?",
+      "Lifecycle, indirect, and time costs not assessed holistically",
+      "Need clearer proof of savings and business value"
+    ]}
+  ],
+  3: [
+    { cat: "Resources", color: "#185FA5", items: [
+      "Convincing management to fund people, time, and programs",
+      "Convincing middle management and support functions"
+    ]},
+    { cat: "Skills & Learning", color: "#0F6E56", items: [
+      "Enabling capability development in large organisations",
+      "Engineering interest exists but use is blocked in practice"
+    ]},
+    { cat: "Technical", color: "#3B6D11", items: [
+      "Lack of design data for AM",
+      "Need serial-production capable technologies and partners",
+      "Lack of testing capability to validate AM components for serial use"
+    ]},
+    { cat: "Company-specific / Process", color: "#854F0B", items: [
+      "Convincing sourcing, maintenance, and other functions",
+      "AM must appear in funded technology roadmaps",
+      "Management needs to see future business value"
+    ]}
+  ]
+};
+
+const stageDesc = {
+  "1": {
+    label: "Beginner",
+    color: "#185FA5", bg: "#E6F1FB",
+    desc: "Your organisation is in exploration mode — learning what AM is, where it could apply, and what first steps look like. The primary job is building awareness, finding an internal champion, and identifying a concrete first use case to test.",
+    next: `<ul>
+      <li>Involve R&D early — they build trust faster than procurement alone</li>
+      <li>Learn by doing and benchmarking — visit peers and trade events</li>
+      <li>Don't reinvent things others already know — lean on the FAME network</li>
+      <li>Accept that some early experiments will fail: that's the point</li>
+    </ul>`
+  },
+  "1.5": {
+    label: "Beginner → Intermediate",
+    color: "#0F6E56", bg: "#E1F5EE",
+    desc: "You've taken a meaningful first step — a pilot or proof of concept is under your belt. The challenge now is turning that experience into a credible internal case for going further. Framing cost and value in terms management understands is the next lever.",
+    next: `<ul>
+      <li>Document what the pilot taught you — even failures are data</li>
+      <li>Use wider cost models (lifecycle, not just unit cost)</li>
+      <li>Find a second use case alongside building the business case for the first</li>
+    </ul>`
+  },
+  "2": {
+    label: "Intermediate",
+    color: "#0F6E56", bg: "#E1F5EE",
+    desc: "You've proven AM works in at least one area. Now the challenge is moving from successful experiments to credible adoption. Internal trust, cross-functional buy-in, and better business case tools are the keys to this transition.",
+    next: `<ul>
+      <li>Use wider cost models — lifecycle, indirect costs, and time savings</li>
+      <li>Benchmark openly with peers and providers to build confidence</li>
+      <li>Build repeatable evaluation criteria so each use case doesn't start from zero</li>
+      <li>Prioritise cross-functional collaboration: engineering, operations, procurement together</li>
+    </ul>`
+  },
+  "2.5": {
+    label: "Intermediate → Advanced",
+    color: "#854F0B", bg: "#FAEEDA",
+    desc: "You have a working adoption pattern in at least one part of the business. The challenge now is making AM part of the formal strategy — securing the resources, governance, and supply chain partnerships needed to scale.",
+    next: `<ul>
+      <li>Push for AM to appear in funded technology roadmaps</li>
+      <li>Establish validation and production-readiness processes</li>
+      <li>Build cross-functional commitment beyond engineering</li>
+    </ul>`
+  },
+  "3": {
+    label: "Advanced",
+    color: "#3B6D11", bg: "#EAF3DE",
+    desc: "AM is part of how your organisation thinks about manufacturing. The remaining challenges are about scale, governance, and industrialisation — moving from selected successes to systemic capability.",
+    next: `<ul>
+      <li>Governance and resourcing: formalise who owns AM at the programme level</li>
+      <li>Validation and production readiness: build testing and serial-production capability</li>
+      <li>Cross-functional commitment: sourcing, maintenance, and finance need to be on board</li>
+      <li>Share your journey in FAME — you are a peer-learning asset for the whole ecosystem</li>
+    </ul>`
+  }
+};
+
+const stateMap = {};
+function key(s,c,i){ return `${s}-${c}-${i}`; }
+
+let currentStage = 1;
+
+function renderPanel(stage){
+  const panel = document.getElementById('challenge-panel');
+  panel.innerHTML = '';
+  challenges[stage].forEach((cat, ci) => {
+    const hdr = document.createElement('div');
+    hdr.className = 'cat-header';
+    hdr.style.color = cat.color;
+    hdr.innerHTML = `<div class="cat-dot" style="background:${cat.color}"></div>${cat.cat}`;
+    panel.appendChild(hdr);
+    const grid = document.createElement('div');
+    grid.className = 'challenge-grid';
+    cat.items.forEach((item, ii) => {
+      const k = key(stage, ci, ii);
+      const state = stateMap[k] || 0;
+      const card = document.createElement('div');
+      card.className = 'ch-card' + (state===1?' solved':state===2?' queued':'');
+      const icon = state===1 ? '✓' : state===2 ? '→' : '○';
+      card.innerHTML = `<span class="ch-icon">${icon}</span><div><div class="ch-text">${item}</div><div class="ch-hint">${cat.cat}</div></div>`;
+      card.addEventListener('click', ()=>{
+        stateMap[k] = ((stateMap[k]||0)+1)%3;
+        renderPanel(stage);
+        updateScores();
+      });
+      grid.appendChild(card);
+    });
+    panel.appendChild(grid);
+  });
+}
+
+function updateScores(){
+  let solved=0, queued=0, total=0;
+  const catS={}, catT={};
+  [1,2,3].forEach(s=>{
+    challenges[s].forEach((cat,ci)=>{
+      cat.items.forEach((_,ii)=>{
+        total++;
+        catT[cat.cat]=(catT[cat.cat]||0)+1;
+        const v=stateMap[key(s,ci,ii)]||0;
+        if(v===1){solved++;catS[cat.cat]=(catS[cat.cat]||0)+1;}
+        if(v===2) queued++;
+      });
+    });
+  });
+  document.getElementById('sc-solved').textContent=solved;
+  document.getElementById('sc-queued').textContent=queued;
+  document.getElementById('sc-total').textContent=total;
+
+  const cats=["Resources","Skills & Learning","Technical","Company-specific / Process"];
+  const colors={"Resources":"#185FA5","Skills & Learning":"#0F6E56","Technical":"#3B6D11","Company-specific / Process":"#854F0B"};
+  document.getElementById('cat-bars').innerHTML=cats.map(cat=>{
+    const s=catS[cat]||0, t=catT[cat]||1;
+    const pct=Math.round(s/t*100);
+    return `<div class="bar-row">
+      <div class="bar-meta">
+        <span style="font-size:12px;font-weight:500;color:${colors[cat]}">${cat}</span>
+        <span style="font-size:12px;color:var(--muted)">${s} / ${t}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[cat]};"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// stage tabs
+document.getElementById('stage-tabs').addEventListener('click', e=>{
+  const tab = e.target.closest('[data-stage]');
+  if(!tab) return;
+  currentStage = parseInt(tab.dataset.stage);
+  document.querySelectorAll('.stage-tab').forEach(t=>{
+    t.classList.toggle('active', parseInt(t.dataset.stage)===currentStage);
+  });
+  renderPanel(currentStage);
+});
+
+// pills
+document.querySelectorAll('.pills').forEach(group=>{
+  const multi = group.dataset.multi==='true';
+  group.querySelectorAll('.pill').forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      if(!multi) group.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));
+      pill.classList.toggle('selected');
+    });
+  });
+});
+
+// get selected pill value
+function getVal(group){
+  const pills = document.querySelectorAll(`.pills[data-group="${group}"] .pill.selected`);
+  return Array.from(pills).map(p=>p.dataset.val||p.textContent.trim()).join(', ') || null;
+}
+
+// generate
+document.getElementById('generate-btn').addEventListener('click', ()=>{
+  const stage = getVal('self-stage') || '(not selected)';
+  const info = stageDesc[stage] || stageDesc["1"];
+
+  const name = document.getElementById('company-name').value.trim() || 'Anonymous';
+  const sector = getVal('sector') || '—';
+  const size = getVal('size') || '—';
+  const amRel = getVal('am-rel') || '—';
+  const role = getVal('role') || '—';
+  const share = getVal('share') || '—';
+
+  const worked = document.getElementById('q-worked').value.trim();
+  const blocking = document.getElementById('q-blocking').value.trim();
+  const peer = document.getElementById('q-peer').value.trim();
+
+  const solvedItems = [], queuedItems = [];
+  [1,2,3].forEach(s=>{
+    challenges[s].forEach((cat,ci)=>{
+      cat.items.forEach((item,ii)=>{
+        const v = stateMap[key(s,ci,ii)]||0;
+        if(v===1) solvedItems.push({stage:s, cat:cat.cat, item});
+        if(v===2) queuedItems.push({stage:s, cat:cat.cat, item});
+      });
+    });
+  });
+
+  // populate result
+  document.getElementById('res-company-name').textContent = name !== 'Anonymous' ? `${name} — AM Maturity Summary` : 'AM Maturity Summary';
+  document.getElementById('res-meta').textContent = `${sector} · ${size} employees · ${role} · ${new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}`;
+
+  const badge = document.getElementById('res-stage-badge');
+  badge.textContent = `Stage: ${info.label}`;
+  badge.style.background = info.bg;
+  badge.style.color = info.color;
+
+  document.getElementById('res-stage-desc').textContent = info.desc;
+  document.getElementById('res-what-next-text').innerHTML = info.next;
+
+  // solved
+  const solvedList = document.getElementById('res-solved');
+  const solvedHdr = document.getElementById('solved-header');
+  if(solvedItems.length){
+    solvedHdr.style.display='block';
+    solvedList.innerHTML = solvedItems.map(d=>`<li class="solved"><span class="li-icon">✓</span><span class="li-txt"><strong>Stage ${d.stage} · ${d.cat}:</strong> ${d.item}</span></li>`).join('');
+  } else {
+    solvedHdr.style.display='none';
+    solvedList.innerHTML='';
+  }
+
+  // queued
+  const queuedList = document.getElementById('res-queued');
+  const queuedHdr = document.getElementById('queued-header');
+  if(queuedItems.length){
+    queuedHdr.style.display='block';
+    queuedList.innerHTML = queuedItems.map(d=>`<li class="queued"><span class="li-icon">→</span><span class="li-txt"><strong>Stage ${d.stage} · ${d.cat}:</strong> ${d.item}</span></li>`).join('');
+  } else {
+    queuedHdr.style.display='none';
+    queuedList.innerHTML='';
+  }
+
+  document.getElementById('res-context').innerHTML = `Sector: <strong>${sector}</strong> &nbsp;·&nbsp; Size: <strong>${size}</strong> &nbsp;·&nbsp; AM relationship: <strong>${amRel}</strong> &nbsp;·&nbsp; Respondent: <strong>${role}</strong>`;
+
+  const reflections = [];
+  if(worked) reflections.push(`<p style="margin-bottom:0.6rem;"><strong>What worked well:</strong><br><span style="color:var(--muted)">${worked}</span></p>`);
+  if(blocking) reflections.push(`<p style="margin-bottom:0.6rem;"><strong>Main blocker:</strong><br><span style="color:var(--muted)">${blocking}</span></p>`);
+  if(peer) reflections.push(`<p style="margin-bottom:0.6rem;"><strong>Peer learning interest:</strong><br><span style="color:var(--muted)">${peer}</span></p>`);
+  const rWrap = document.getElementById('res-reflections-wrap');
+  if(reflections.length){
+    rWrap.style.display='block';
+    document.getElementById('res-reflections').innerHTML = reflections.join('');
+  } else { rWrap.style.display='none'; }
+
+  document.getElementById('res-share').textContent = share;
+
+  const resultSection = document.getElementById('result-section');
+  resultSection.style.display='block';
+  setTimeout(()=>resultSection.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+});
+
+// copy as text
+document.getElementById('copy-btn').addEventListener('click', ()=>{
+  const name = document.getElementById('res-company-name').textContent;
+  const meta = document.getElementById('res-meta').textContent;
+  const stage = document.getElementById('res-stage-badge').textContent;
+  const desc = document.getElementById('res-stage-desc').textContent;
+
+  let text = `${name}\n${meta}\n${stage}\n\n${desc}\n\n`;
+
+  const solved = document.querySelectorAll('#res-solved li');
+  if(solved.length){
+    text += `CHALLENGES SOLVED (${solved.length}):\n`;
+    solved.forEach(li=>{ text += '✓ '+li.querySelector('.li-txt').textContent+'\n'; });
+    text += '\n';
+  }
+  const queued = document.querySelectorAll('#res-queued li');
+  if(queued.length){
+    text += `PRIORITY NEXT CHALLENGES (${queued.length}):\n`;
+    queued.forEach(li=>{ text += '→ '+li.querySelector('.li-txt').textContent+'\n'; });
+    text += '\n';
+  }
+
+  text += 'Context: '+document.getElementById('res-context').textContent+'\n';
+
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy as text', 2000);
+  });
+});
+
+// init
+renderPanel(1);
+updateScores();
+</script>
+</body>
+</html>
